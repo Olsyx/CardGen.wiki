@@ -21,7 +21,7 @@ Go ahead and create this structure. We will call our new project `Spanish Deck`.
 # Run it
 Open a command shell at the root of CardGen and run:
 
-`python card-gen.py <path to CardGenData>/Spanish Deck/output <path to CardGenData>/Spanish Deck/template_spanish_deck.xml <path to CardGenData>/Spanish Deck/dataset_spanish_deck.xml`
+`python card-gen.py "<path to CardGenData>/Spanish Deck/output" "<path to CardGenData>/Spanish Deck/template_spanish_deck.xml" "<path to CardGenData>/Spanish Deck/dataset_spanish_deck.xml"`
 
 After executing this command, a new browser window will appear, likely Chrome.
 
