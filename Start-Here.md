@@ -57,16 +57,16 @@ You do not need to be running the project to follow along this guide, but it wil
 ## The Generic Card
 Looking at the image above, we rapidly identify things that all cards have in common; symbol placement, fonts, colours...
 
-There is one thing we can abstract from them all, a generic characteristic they all present: the number and the suit of the card is printed four times, one for each corner.
+There is one thing that we can abstract from them all, a generic characteristic they all present; the number and the suit of the card is printed four times, one for each corner.
 
-This will be our starting point.
+Replicating that will be our first point.
 
 Open your template file, `template_poker_deck.xml`. For safety, we will start all XMLs with the following header:
 `<?xml  version="1.0" encoding="UTF-8" standalone="no"?>`
 
-A Template in CardGen is the generic definition of a card type. This definition specifies a list of sections and their characteristics for each side of the card, called _front_ and _back_.
+A template in CardGen is the generic definition of a card type. A template has two sides, called _front_ and _back_. Each side will contain a list of sections defined by us.
 
-A template file may have one or more templates, to allow for variations inside of a deck. All templates must be inside a `<template-set>` node, like so:
+A template file may have one or more templates. This allows for variations inside of a deck, should we need them. All templates must be inside a `<template-set>` node, like so:
 ```
 <?xml  version="1.0" encoding="UTF-8" standalone="no"?>
 
