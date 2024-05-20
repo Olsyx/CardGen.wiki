@@ -5,5 +5,5 @@ WIP
 WIP
 
 # Tutorials
-Start Here WIP
+[https://github.com/Olsyx/CardGen/wiki/Start-Here] (Start Here)
 
