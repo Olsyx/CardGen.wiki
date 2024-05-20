@@ -19,9 +19,15 @@ v CardGenData     // A folder, somewhere in your computer
 Go ahead and create this structure. We will call our new project `Poker Deck`.
 
 # Run it
+These are the steps to run the project. However, if you do not have a working project, the command will fail.
+
+If you follow the Step by step guide bellow, it will tell you exactly when to start running the project. 
+
+But just in case you are coming back to pick it up where you left, here is how:
+
 Open a command shell at the root of CardGen and run:
 
-`python card-gen.py "<path to CardGenData>/Poker Deck/output" "<path to CardGenData>/Poker Deck/template_spanish_deck.xml" "<path to CardGenData>/Poker Deck/dataset_spanish_deck.xml"`
+`python cardgen.py "<path to CardGenData>/Poker Deck/output" "<path to CardGenData>/Poker Deck/template_spanish_deck.xml" "<path to CardGenData>/Poker Deck/dataset_spanish_deck.xml"`
 
 After executing this command, a new browser window will appear, likely Chrome.
 
@@ -45,7 +51,50 @@ WIP
 WIP
 
 # Step by step
+At first, running the 
 You do not need to be running the project to follow along this guide, but it will be helpful to visualize all the changes you are making! Running the project is therefore encouraged.
+
+## The Generic Card
+Looking at the image above, we rapidly identify things that all cards have in common; symbol placement, fonts, colours...
+
+There is one thing we can abstract from them all, a generic characteristic they all present: the number and the suit of the card is printed four times, one for each corner.
+
+This will be our starting point.
+
+Open your template file, `template_poker_deck.xml`. For safety, we will start all XMLs with the following header:
+`<?xml  version="1.0" encoding="UTF-8" standalone="no"?>`
+
+A Template in CardGen is the generic definition of a card type. This definition specifies a list of sections and their characteristics for each side of the card, called _front_ and _back_.
+
+A template file may have one or more templates, to allow for variations inside of a deck. All templates must be inside a `<template-set>` node, like so:
+```
+<?xml  version="1.0" encoding="UTF-8" standalone="no"?>
+
+<template-set>  
+</template-set>
+```
+
+To define our new template, we will need to use a `template` node. `template` nodes have three attributes we must fill; _card-type_, _width_ and _height_. 
+* _card-type_ will be the ID for this template. It must be unique, otherwise, the last template in the file to have the same ID will be preferred.
+* _width_ and _height_ are the dimensions of the card. You may express these in `px`, `mm`, or any other CSS compatible unit of measurement. If no units are provided, it will default to real-life millimeters.
+
+Write or copy the following text inside the `template-set` node, and press Save.
+```
+    <template card-type="generic" width="64" height="89">
+    </template>    
+```
+
+A card has two sides. In CardGen, they are defined with the keyword sections `front` and `back`. You do not need to define both, and CardGen does not care about which side is supposed to have the figures and which has the pattern.
+
+For now, we are only going to create the side with the symbols. For me, that is the front, so I will write:
+```
+    <template card-type="generic" width="64" height="89">
+        <front>
+        </front>
+    </template>    
+```
+But feel free to use `back` instead!
+
 
 ## The Aces
 WIP
